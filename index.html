@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Fuel Ledger</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fuel Ledger">
+<meta name="theme-color" content="#16181D">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#16181D;--surface:#1F222A;--surface-2:#262A33;--line:#30343F;
+    --text:#ECEEF2;--muted:#878D9C;--faint:#5B6170;
+    --amber:#E8B14C;--amber-dim:#7a5e28;--over:#E87E5B;--good:#7FC8A9;
+    --carb:#7CA7D9;--fat:#C58FD8;--radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--bg);color:var(--text)}
+  body{font-family:'Inter',system-ui,sans-serif;line-height:1.45;max-width:560px;margin:0 auto;padding:18px 16px 60px;min-height:100vh}
+  .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .brand{display:flex;flex-direction:column;gap:2px}
+  .brand h1{font-size:17px;font-weight:700;letter-spacing:-.01em}
+  .brand .tag{color:var(--amber)}
+  .datenav{display:flex;align-items:center;gap:4px}
+  .datenav button{background:var(--surface);border:1px solid var(--line);color:var(--text);width:34px;height:34px;border-radius:10px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
+  .datenav button:hover{background:var(--surface-2)}
+  .datenav button:active{transform:scale(.94)}
+  .datelabel{font-family:'JetBrains Mono',monospace;font-size:13px;text-align:center;min-width:118px;cursor:pointer;padding:7px 8px;border-radius:10px;transition:.15s}
+  .datelabel:hover{background:var(--surface)}
+  .datelabel .dow{color:var(--muted);font-size:11px;display:block;letter-spacing:.05em}
+
+  .gauge-card{background:linear-gradient(160deg,var(--surface),#1b1e25);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px;margin-bottom:14px}
+  .gauge-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+  .gauge-num{display:flex;align-items:baseline;gap:8px}
+  .gauge-num .big{font-family:'JetBrains Mono',monospace;font-size:46px;font-weight:700;line-height:1;letter-spacing:-.02em}
+  .gauge-num .unit{font-size:15px;color:var(--muted);font-weight:600}
+  .gauge-num .target{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--faint)}
+  .gauge-label{text-align:right}
+  .gauge-label .remain{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600;color:var(--amber)}
+  .gauge-label .remain.met{color:var(--good)}
+  .gauge-label .sub{font-size:11px;color:var(--muted)}
+  .bar{position:relative;height:12px;background:#13151a;border-radius:6px;overflow:hidden;border:1px solid #2a2e38}
+  .bar-fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,var(--amber-dim),var(--amber));transition:width .45s cubic-bezier(.2,.8,.2,1)}
+  .bar-fill.met{background:linear-gradient(90deg,#3f6b57,var(--good))}
+
+  .substats{display:flex;gap:8px;margin-top:16px}
+  .stat{flex:1;background:var(--surface-2);border-radius:11px;padding:10px 11px;text-align:center}
+  .stat .k{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-family:'JetBrains Mono',monospace}
+  .stat .v{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:600;margin-top:3px}
+  .stat .v small{font-size:11px;color:var(--muted);font-weight:400}
+  .stat.carb .v{color:var(--carb)} .stat.fat .v{color:var(--fat)}
+
+  .meal{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden}
+  .meal-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;gap:8px}
+  .meal-head .left{display:flex;align-items:center;gap:11px;min-width:0}
+  .meal-dot{width:8px;height:8px;border-radius:50%;background:var(--amber);opacity:.85;flex-shrink:0}
+  .meal-title{font-size:14px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+  .meal-right{display:flex;align-items:center;gap:11px;flex-shrink:0}
+  .meal-sum{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);white-space:nowrap}
+  .meal-sum b{color:var(--amber);font-weight:500}
+  .add-btn{background:none;border:1px dashed var(--line);color:var(--muted);border-radius:9px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;transition:.15s}
+  .add-btn:hover{border-color:var(--amber-dim);color:var(--amber)}
+  .add-btn:active{transform:scale(.96)}
+
+  .items{padding:0 16px}
+  .item{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+  .item .name{flex:1;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .item .name .q{color:var(--muted);font-size:12px;font-family:'JetBrains Mono',monospace}
+  .item .fig{font-family:'JetBrains Mono',monospace;font-size:12px;text-align:right;line-height:1.4}
+  .item .fig .macros .p{color:var(--amber)} .item .fig .macros .c{color:var(--carb)} .item .fig .macros .f{color:var(--fat)}
+  .item .fig .kcal{color:var(--faint);font-size:11px}
+  .item .del{background:none;border:none;color:var(--faint);cursor:pointer;font-size:17px;padding:2px 4px;line-height:1;transition:.15s}
+  .item .del:hover{color:var(--over)}
+  .empty{padding:13px 0;border-top:1px solid var(--line);color:var(--faint);font-size:13px;font-style:italic}
+
+  .panel{display:none;border-top:1px solid var(--line);background:var(--surface-2);padding:13px 16px 15px}
+  .panel.open{display:block}
+  .panel input{background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px;font-size:15px;font-family:'Inter',sans-serif;width:100%}
+  .panel input:focus{outline:none;border-color:var(--amber-dim)}
+  .panel input::placeholder{color:var(--faint)}
+  .results{margin-top:9px;max-height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+  .res{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;transition:.12s}
+  .res:hover{border-color:var(--amber-dim)}
+  .res .rn{font-size:14px}
+  .res .ru{font-size:11px;color:var(--faint);font-family:'JetBrains Mono',monospace;margin-top:1px}
+  .res .rm{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-align:right;white-space:nowrap}
+  .res .rm .p{color:var(--amber)}
+  .res.custom{border-style:dashed;justify-content:flex-start;color:var(--amber)}
+  .qty{margin-top:4px}
+  .qty .picked{font-size:15px;font-weight:600;margin-bottom:3px}
+  .qty .pickedunit{font-size:12px;color:var(--faint);font-family:'JetBrains Mono',monospace;margin-bottom:11px}
+  .qty-row{display:flex;align-items:center;gap:10px}
+  .qty-row .label{font-size:13px;color:var(--muted);white-space:nowrap}
+  .qty-row input{flex:1;font-family:'JetBrains Mono',monospace}
+  .preview{margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-family:'JetBrains Mono',monospace;font-size:13px;display:flex;justify-content:space-between}
+  .preview .p{color:var(--amber)} .preview .c{color:var(--carb)} .preview .f{color:var(--fat)} .preview .cal{color:var(--muted)}
+  .custom-grid{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+  .custom-grid .row4{display:flex;gap:8px}
+  .custom-grid .row4 input{text-align:center;font-family:'JetBrains Mono',monospace;padding:11px 6px}
+  .actions{display:flex;gap:9px;margin-top:13px}
+  .btn{border-radius:9px;padding:11px 16px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid var(--line);font-family:'Inter',sans-serif;transition:.15s}
+  .btn.primary{background:var(--amber);color:#1a1206;border-color:var(--amber);flex:1}
+  .btn.primary:hover{filter:brightness(1.07)}
+  .btn.ghost{background:none;color:var(--muted)}
+  .btn:active{transform:scale(.97)}
+  .savechk{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);margin-top:10px;cursor:pointer}
+  .savechk input{width:auto}
+
+  .week{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .week-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .week-head .eyebrow{color:var(--muted)}
+  .bars{display:flex;gap:7px;align-items:flex-end;height:84px}
+  .day{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer}
+  .day-bar-wrap{width:100%;height:64px;display:flex;align-items:flex-end;border-radius:6px;overflow:hidden;background:#13151a}
+  .day-bar{width:100%;background:var(--amber-dim);border-radius:6px 6px 0 0;transition:height .4s ease,background .2s}
+  .day-bar.met{background:var(--good)} .day-bar.today{background:var(--amber)}
+  .day-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--faint)}
+  .day.active .day-lbl{color:var(--amber)}
+
+  .settings-link{text-align:center;margin-top:18px}
+  .settings-link button{background:none;border:none;color:var(--faint);font-size:12px;cursor:pointer;font-family:'JetBrains Mono',monospace;letter-spacing:.05em}
+  .settings-link button:hover{color:var(--muted)}
+  .settings{display:none;margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;gap:13px;flex-direction:column}
+  .settings.open{display:flex}
+  .set-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .set-row label{font-size:13px;color:var(--muted)}
+  .set-row input{background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:9px 12px;width:96px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:15px}
+  .set-row input:focus{outline:none;border-color:var(--amber-dim)}
+
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--surface-2);border:1px solid var(--line);color:var(--text);padding:10px 18px;border-radius:11px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:50}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="eyebrow">Daily intake</div><h1>Fuel <span class="tag">Ledger</span></h1></div>
+    <div class="datenav">
+      <button id="prev" aria-label="Previous day">‹</button>
+      <div class="datelabel" id="datelabel" title="Jump to today"><span class="dow" id="dow"></span><span id="dnum"></span></div>
+      <button id="next" aria-label="Next day">›</button>
+    </div>
+  </header>
+
+  <div class="gauge-card">
+    <div class="gauge-top">
+      <div class="gauge-num"><span class="big" id="proteinVal">0</span><span class="unit">g protein</span><span class="target" id="proteinTarget">/ 165</span></div>
+      <div class="gauge-label"><div class="remain" id="remainVal">165g</div><div class="sub" id="remainSub">to go</div></div>
+    </div>
+    <div class="bar"><div class="bar-fill" id="barFill" style="width:0%"></div></div>
+    <div class="substats">
+      <div class="stat"><div class="k">Calories</div><div class="v"><span id="calVal">0</span> <small id="calTargetLbl"></small></div></div>
+      <div class="stat carb"><div class="k">Carbs</div><div class="v" id="carbVal">0</div></div>
+      <div class="stat fat"><div class="k">Fat</div><div class="v" id="fatVal">0</div></div>
+      <div class="stat"><div class="k">Items</div><div class="v" id="itemCount">0</div></div>
+    </div>
+  </div>
+
+  <div id="meals"></div>
+
+  <div class="week">
+    <div class="week-head"><div class="eyebrow">Last 7 days · protein</div><div class="eyebrow" id="weekAvg"></div></div>
+    <div class="bars" id="weekBars"></div>
+  </div>
+
+  <div class="settings-link"><button id="settingsToggle">⚙ targets</button></div>
+  <div id="storageNote" style="text-align:center;margin-top:10px;font-size:11px;color:var(--faint);font-family:'JetBrains Mono',monospace"></div>
+  <div class="settings" id="settings">
+    <div class="set-row"><label>Protein target (g)</label><input class="mono" id="setProtein" type="number" inputmode="numeric"></div>
+    <div class="set-row"><label>Calorie target (optional)</label><input class="mono" id="setCalories" type="number" inputmode="numeric" placeholder="—"></div>
+    <div class="set-row"><label>Backup your data</label><div style="display:flex;gap:8px"><button class="btn ghost" id="exportBtn" style="padding:8px 14px">Export</button><button class="btn ghost" id="importBtn" style="padding:8px 14px">Import</button></div></div>
+    <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+const FOODS=[
+  {n:"Whole egg",unit:"egg",per:1,cal:72,p:6.3,c:0.4,f:5,kw:"egg"},
+  {n:"Egg white (large)",unit:"white",per:1,cal:17,p:3.6,c:0.2,f:0.1,kw:"egg white"},
+  {n:"Liquid egg whites",unit:"g",per:100,cal:48,p:10.9,c:0.7,f:0.2,kw:"egg white liquid costco"},
+  {n:"Paneer",unit:"g",per:100,cal:265,p:18,c:3,f:20,kw:"paneer cottage cheese"},
+  {n:"Tofu (firm)",unit:"g",per:100,cal:94,p:11,c:2,f:5,kw:"tofu soy"},
+  {n:"Greek yogurt (nonfat)",unit:"g",per:100,cal:59,p:10,c:3.6,f:0.4,kw:"greek yogurt curd"},
+  {n:"Curd / plain yogurt",unit:"g",per:100,cal:61,p:3.5,c:4.7,f:3.3,kw:"curd dahi yogurt"},
+  {n:"Cottage cheese",unit:"g",per:100,cal:98,p:11,c:3.4,f:4.3,kw:"cottage cheese"},
+  {n:"Whey protein",unit:"scoop",per:1,cal:120,p:24,c:3,f:1.5,kw:"whey protein powder shake"},
+  {n:"Milk (whole)",unit:"ml",per:100,cal:61,p:3.2,c:4.8,f:3.3,kw:"milk"},
+  {n:"Milk (skim)",unit:"ml",per:100,cal:35,p:3.4,c:5,f:0.1,kw:"milk skim"},
+  {n:"Lentils / dal (cooked)",unit:"g",per:100,cal:116,p:9,c:20,f:0.4,kw:"dal lentil"},
+  {n:"Chickpeas (cooked)",unit:"g",per:100,cal:164,p:8.9,c:27,f:2.6,kw:"chickpea chana garbanzo"},
+  {n:"Rajma (cooked)",unit:"g",per:100,cal:127,p:8.7,c:22.8,f:0.5,kw:"rajma kidney bean"},
+  {n:"Soy chunks (dry)",unit:"g",per:100,cal:345,p:52,c:33,f:0.5,kw:"soy chunks nuggets meal maker"},
+  {n:"Rice (cooked, white)",unit:"g",per:100,cal:130,p:2.7,c:28,f:0.3,kw:"rice"},
+  {n:"Quinoa (cooked)",unit:"g",per:100,cal:120,p:4.4,c:21,f:1.9,kw:"quinoa"},
+  {n:"Oats (dry)",unit:"g",per:100,cal:389,p:16.9,c:66,f:6.9,kw:"oats oatmeal"},
+  {n:"Roti / chapati",unit:"roti",per:1,cal:104,p:3,c:18,f:2.8,kw:"roti chapati phulka"},
+  {n:"Bread (whole wheat)",unit:"slice",per:1,cal:80,p:4,c:14,f:1,kw:"bread toast"},
+  {n:"Sweet potato (cooked)",unit:"g",per:100,cal:90,p:2,c:21,f:0.1,kw:"sweet potato"},
+  {n:"Banana",unit:"medium",per:1,cal:105,p:1.3,c:27,f:0.4,kw:"banana"},
+  {n:"Apple",unit:"medium",per:1,cal:95,p:0.5,c:25,f:0.3,kw:"apple"},
+  {n:"Almonds",unit:"g",per:100,cal:579,p:21,c:22,f:50,kw:"almonds nuts"},
+  {n:"Peanut butter",unit:"tbsp",per:1,cal:94,p:4,c:3,f:8,kw:"peanut butter"},
+  {n:"Broccoli",unit:"g",per:100,cal:34,p:2.8,c:7,f:0.4,kw:"broccoli"},
+  {n:"Spinach",unit:"g",per:100,cal:23,p:2.9,c:3.6,f:0.4,kw:"spinach palak"},
+  {n:"Mixed vegetables",unit:"g",per:100,cal:65,p:2.6,c:13,f:0.3,kw:"vegetable sabzi mixed"},
+  {n:"Cheese slice",unit:"slice",per:1,cal:70,p:4,c:1,f:5,kw:"cheese"},
+  {n:"Protein bar",unit:"bar",per:1,cal:200,p:20,c:22,f:7,kw:"protein bar"},
+  {n:"Olive oil",unit:"tbsp",per:1,cal:119,p:0,c:0,f:13.5,kw:"olive oil"},
+  {n:"Ghee",unit:"tsp",per:1,cal:40,p:0,c:0,f:4.5,kw:"ghee butter"},
+];
+
+const MEALS=[["breakfast","Breakfast"],["postworkout","Post Workout"],["lunch","Lunch"],["snack","Snack"],["dinner","Dinner"]];
+
+let viewDate=new Date();
+let settings={proteinTarget:165,calorieTarget:null};
+let dayData=blankDay();
+let customFoods=[];
+let addCtx=null;
+
+function blankDay(){const o={};MEALS.forEach(([m])=>o[m]=[]);return o;}
+function pad(n){return String(n).padStart(2,'0');}
+function keyFor(d){return 'diet:'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function isSameDay(a,b){return a.toDateString()===b.toDateString();}
+function r1(x){return Math.round(x*10)/10;}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function hasCloud(){try{return !!(window.storage&&window.storage.get&&window.storage.set);}catch(e){return false;}}
+let STORAGE_MODE='';
+async function safeGet(key){
+  if(hasCloud()){try{const r=await window.storage.get(key,false);if(r&&r.value!=null){STORAGE_MODE='cloud';return r.value;}}catch(e){}}
+  try{const v=localStorage.getItem(key);if(v!=null)STORAGE_MODE=STORAGE_MODE||'local';return v;}catch(e){return null;}
+}
+async function safeSet(key,val){
+  let ok=false;
+  if(hasCloud()){try{await window.storage.set(key,val,false);ok=true;STORAGE_MODE='cloud';}catch(e){}}
+  try{localStorage.setItem(key,val);ok=true;if(STORAGE_MODE!=='cloud')STORAGE_MODE='local';}catch(e){}
+  return ok;
+}
+
+async function loadSettings(){
+  const raw=await safeGet('diet:settings');
+  if(raw){try{settings={...settings,...JSON.parse(raw)};}catch(e){}}
+  document.getElementById('setProtein').value=settings.proteinTarget;
+  document.getElementById('setCalories').value=settings.calorieTarget??'';
+}
+async function loadCustom(){
+  const raw=await safeGet('diet:customfoods');
+  if(raw){try{customFoods=JSON.parse(raw)||[];}catch(e){customFoods=[];}}
+}
+async function loadDay(){
+  const raw=await safeGet(keyFor(viewDate));
+  if(raw){try{dayData={...blankDay(),...JSON.parse(raw)};}catch(e){dayData=blankDay();}}
+  else dayData=blankDay();
+}
+async function saveDay(){return await safeSet(keyFor(viewDate),JSON.stringify(dayData));}
+
+function compute(food,qty){const m=qty/food.per;return{cal:food.cal*m,p:food.p*m,c:food.c*m,f:food.f*m};}
+function mealTotals(m){return dayData[m].reduce((a,it)=>({cal:a.cal+(+it.cal||0),p:a.p+(+it.p||0),c:a.c+(+it.c||0),f:a.f+(+it.f||0)}),{cal:0,p:0,c:0,f:0});}
+function dayTotals(){return MEALS.reduce((a,[m])=>{const t=mealTotals(m);return{cal:a.cal+t.cal,p:a.p+t.p,c:a.c+t.c,f:a.f+t.f,n:a.n+dayData[m].length};},{cal:0,p:0,c:0,f:0,n:0});}
+
+function renderDate(){
+  const today=new Date();
+  document.getElementById('dow').textContent=isSameDay(viewDate,today)?'TODAY':viewDate.toLocaleDateString('en-US',{weekday:'short'}).toUpperCase();
+  document.getElementById('dnum').textContent=viewDate.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+}
+
+function renderGauge(){
+  const t=dayTotals();const target=settings.proteinTarget||0;
+  const pct=target>0?Math.min(100,(t.p/target)*100):0;const met=target>0&&t.p>=target;
+  document.getElementById('proteinVal').textContent=Math.round(t.p);
+  document.getElementById('proteinTarget').textContent='/ '+target;
+  const fill=document.getElementById('barFill');fill.style.width=pct+'%';fill.classList.toggle('met',met);
+  const remain=document.getElementById('remainVal'),sub=document.getElementById('remainSub');
+  if(met){remain.textContent='+'+Math.round(t.p-target)+'g';remain.classList.add('met');sub.textContent='target met';}
+  else{remain.textContent=Math.round(target-t.p)+'g';remain.classList.remove('met');sub.textContent='to go';}
+  document.getElementById('calVal').textContent=Math.round(t.cal);
+  document.getElementById('carbVal').textContent=Math.round(t.c)+'g';
+  document.getElementById('fatVal').textContent=Math.round(t.f)+'g';
+  document.getElementById('itemCount').textContent=t.n;
+  document.getElementById('calTargetLbl').textContent=settings.calorieTarget?('/ '+settings.calorieTarget):'';
+}
+
+function allFoods(){return FOODS.concat(customFoods);}
+function searchFoods(q){
+  q=(q||'').trim().toLowerCase();
+  const list=allFoods();
+  if(!q)return list.slice(0,8);
+  return list.filter(f=>(f.n+' '+(f.kw||'')).toLowerCase().includes(q)).slice(0,8);
+}
+function resRow(f,i){
+  return `<div class="res" data-pick="${i}"><div><div class="rn">${escapeHtml(f.n)}</div><div class="ru">per ${f.per>1?f.per+f.unit:f.unit}</div></div><div class="rm"><span class="p">${r1(f.p)}P</span> · ${r1(f.c)}C · ${r1(f.f)}F<br>${Math.round(f.cal)} kcal</div></div>`;
+}
+
+function panelHtml(m){
+  if(!addCtx||addCtx.meal!==m)return `<div class="panel" id="panel-${m}"></div>`;
+  if(addCtx.stage==='search'){
+    const rows=searchFoods(addCtx.query).map((f,i)=>resRow(f,i)).join('');
+    return `<div class="panel open" id="panel-${m}">
+      <input id="search-${m}" placeholder="Search foods — eggs, paneer, rice…" autocomplete="off" value="${escapeHtml(addCtx.query||'')}">
+      <div class="results" id="results-${m}">${rows}<div class="res custom" data-custom="1">+ Add custom food${addCtx.query?` "${escapeHtml(addCtx.query)}"`:''}</div></div>
+      <div class="actions"><button class="btn ghost" data-close="1">Cancel</button></div>
+    </div>`;
+  }
+  if(addCtx.stage==='qty'){
+    const f=addCtx.food;const dq=f.per>1?f.per:1;
+    return `<div class="panel open" id="panel-${m}">
+      <div class="qty">
+        <div class="picked">${escapeHtml(f.n)}</div>
+        <div class="pickedunit">per ${f.per>1?f.per+' '+f.unit:f.unit} · ${r1(f.p)}P ${r1(f.c)}C ${r1(f.f)}F · ${Math.round(f.cal)} kcal</div>
+        <div class="qty-row"><span class="label">Quantity (${f.unit})</span><input id="qtyinput-${m}" type="number" inputmode="decimal" value="${dq}" step="any"></div>
+        <div class="preview" id="preview-${m}"></div>
+      </div>
+      <div class="actions"><button class="btn primary" data-addfood="1">Add</button><button class="btn ghost" data-back="1">Back</button></div>
+    </div>`;
+  }
+  if(addCtx.stage==='custom'){
+    return `<div class="panel open" id="panel-${m}">
+      <div class="custom-grid">
+        <input id="cust-name-${m}" placeholder="Food name" value="${escapeHtml(addCtx.query||'')}" autocomplete="off">
+        <div class="row4">
+          <input id="cust-p-${m}" type="number" inputmode="decimal" placeholder="Protein">
+          <input id="cust-c-${m}" type="number" inputmode="decimal" placeholder="Carbs">
+          <input id="cust-f-${m}" type="number" inputmode="decimal" placeholder="Fat">
+          <input id="cust-cal-${m}" type="number" inputmode="numeric" placeholder="kcal">
+        </div>
+        <label class="savechk"><input type="checkbox" id="cust-save-${m}"> Save to my foods for next time</label>
+      </div>
+      <div class="actions"><button class="btn primary" data-addcustom="1">Add</button><button class="btn ghost" data-back="1">Back</button></div>
+    </div>`;
+  }
+  return `<div class="panel" id="panel-${m}"></div>`;
+}
+
+function renderMeals(){
+  const wrap=document.getElementById('meals');wrap.innerHTML='';
+  for(const [m,label] of MEALS){
+    const t=mealTotals(m);
+    const items=dayData[m].map((it,i)=>`
+      <div class="item">
+        <span class="name">${escapeHtml(it.name)}${it.qtyLabel?` <span class="q">${escapeHtml(it.qtyLabel)}</span>`:''}</span>
+        <span class="fig"><span class="macros"><span class="p">${Math.round(it.p)}P</span> <span class="c">${Math.round(it.c)}C</span> <span class="f">${Math.round(it.f)}F</span></span><br><span class="kcal">${Math.round(it.cal)} kcal</span></span>
+        <button class="del" data-m="${m}" data-i="${i}" aria-label="Remove">×</button>
+      </div>`).join('');
+    const body=dayData[m].length?items:`<div class="empty">Nothing logged yet</div>`;
+    const sec=document.createElement('div');sec.className='meal';
+    sec.innerHTML=`
+      <div class="meal-head">
+        <div class="left"><span class="meal-dot"></span><span class="meal-title">${label}</span></div>
+        <div class="meal-right"><span class="meal-sum">${Math.round(t.cal)} kcal · <b>${Math.round(t.p)}p</b></span><button class="add-btn" data-add="${m}">+ add</button></div>
+      </div>
+      <div class="items">${body}</div>
+      ${panelHtml(m)}`;
+    wrap.appendChild(sec);
+  }
+  if(addCtx){
+    if(addCtx.stage==='search'){const s=document.getElementById('search-'+addCtx.meal);if(s){s.focus();s.setSelectionRange(s.value.length,s.value.length);}}
+    if(addCtx.stage==='qty'){updatePreview();const q=document.getElementById('qtyinput-'+addCtx.meal);if(q)q.focus();}
+    if(addCtx.stage==='custom'){const c=document.getElementById('cust-name-'+addCtx.meal);if(c)c.focus();}
+  }
+}
+
+function updatePreview(){
+  if(!addCtx||addCtx.stage!=='qty')return;
+  const m=addCtx.meal,f=addCtx.food;
+  const qty=parseFloat(document.getElementById('qtyinput-'+m).value)||0;
+  const r=compute(f,qty);const pv=document.getElementById('preview-'+m);
+  if(pv)pv.innerHTML=`<span><span class="p">${r1(r.p)}P</span> · <span class="c">${r1(r.c)}C</span> · <span class="f">${r1(r.f)}F</span></span><span class="cal">${Math.round(r.cal)} kcal</span>`;
+}
+
+async function renderWeek(){
+  const bars=document.getElementById('weekBars');bars.innerHTML='';
+  const today=new Date();const target=settings.proteinTarget||1;
+  const days=[];let sum=0,counted=0;
+  for(let i=6;i>=0;i--){
+    const d=new Date(today);d.setDate(today.getDate()-i);
+    const raw=await safeGet(keyFor(d));let p=0;
+    if(raw){try{const dd=JSON.parse(raw);MEALS.forEach(([m])=>(dd[m]||[]).forEach(it=>p+=(+it.p||0)));}catch(e){}}
+    days.push({d,p});if(p>0){sum+=p;counted++;}
+  }
+  const maxP=Math.max(target,...days.map(x=>x.p),1);
+  days.forEach(({d,p})=>{
+    const h=Math.max(p>0?6:0,(p/maxP)*100);const met=p>=target;const isToday=isSameDay(d,today);const isView=isSameDay(d,viewDate);
+    const el=document.createElement('div');el.className='day'+(isView?' active':'');
+    el.innerHTML=`<div class="day-bar-wrap"><div class="day-bar ${met?'met':''} ${isToday&&!met?'today':''}" style="height:${h}%"></div></div><span class="day-lbl">${d.toLocaleDateString('en-US',{weekday:'short'}).slice(0,1)}</span>`;
+    el.onclick=()=>{viewDate=new Date(d);addCtx=null;refresh();};
+    bars.appendChild(el);
+  });
+  document.getElementById('weekAvg').textContent=counted?('avg '+Math.round(sum/counted)+'g'):'';
+}
+
+async function refresh(){await loadDay();renderDate();renderGauge();renderMeals();await renderWeek();
+  const note=document.getElementById('storageNote');
+  if(note)note.textContent=STORAGE_MODE==='cloud'?'saved in Claude app + this device':(STORAGE_MODE==='local'?'saved on this device':'');
+}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);}
+async function addEntry(meal,entry){dayData[meal].push(entry);return await saveDay();}
+
+document.getElementById('prev').onclick=()=>{viewDate.setDate(viewDate.getDate()-1);viewDate=new Date(viewDate);addCtx=null;refresh();};
+document.getElementById('next').onclick=()=>{viewDate.setDate(viewDate.getDate()+1);viewDate=new Date(viewDate);addCtx=null;refresh();};
+document.getElementById('datelabel').onclick=()=>{viewDate=new Date();addCtx=null;refresh();};
+
+const mealsEl=document.getElementById('meals');
+mealsEl.addEventListener('click',async e=>{
+  const add=e.target.closest('[data-add]');
+  const del=e.target.closest('.del');
+  const pick=e.target.closest('[data-pick]');
+  const cust=e.target.closest('[data-custom]');
+  const back=e.target.closest('[data-back]');
+  const close=e.target.closest('[data-close]');
+  const addfood=e.target.closest('[data-addfood]');
+  const addcustom=e.target.closest('[data-addcustom]');
+
+  if(add){const m=add.dataset.add;addCtx=(addCtx&&addCtx.meal===m)?null:{meal:m,stage:'search',query:''};renderMeals();return;}
+  if(del){const m=del.dataset.m,i=+del.dataset.i;dayData[m].splice(i,1);await saveDay();renderGauge();renderMeals();renderWeek();return;}
+  if(close){addCtx=null;renderMeals();return;}
+  if(back){addCtx.stage='search';renderMeals();return;}
+  if(pick){const f=searchFoods(addCtx.query)[+pick.dataset.pick];if(f){addCtx.food=f;addCtx.stage='qty';renderMeals();}return;}
+  if(cust){addCtx.stage='custom';renderMeals();return;}
+
+  if(addfood){
+    const m=addCtx.meal,f=addCtx.food;
+    const qty=parseFloat(document.getElementById('qtyinput-'+m).value);
+    if(!qty||qty<=0){document.getElementById('qtyinput-'+m).focus();return;}
+    const r=compute(f,qty);
+    const isUnitWord=!(f.unit==='g'||f.unit==='ml');
+    const qtyLabel='×'+(Number.isInteger(qty)?qty:r1(qty))+(isUnitWord?' '+f.unit:f.unit);
+    const okF=await addEntry(m,{name:f.n,qtyLabel,cal:r.cal,p:r.p,c:r.c,f:r.f});
+    addCtx={meal:m,stage:'search',query:''};
+    renderGauge();renderMeals();renderWeek();toast(okF?(f.n+' added · Saved ✓'):"Added but couldn't save — see note below");
+    return;
+  }
+  if(addcustom){
+    const m=addCtx.meal;
+    const name=document.getElementById('cust-name-'+m).value.trim();
+    if(!name){document.getElementById('cust-name-'+m).focus();return;}
+    const p=parseFloat(document.getElementById('cust-p-'+m).value)||0;
+    const c=parseFloat(document.getElementById('cust-c-'+m).value)||0;
+    const fat=parseFloat(document.getElementById('cust-f-'+m).value)||0;
+    let cal=parseFloat(document.getElementById('cust-cal-'+m).value);
+    if(isNaN(cal))cal=Math.round(p*4+c*4+fat*9);
+    if(document.getElementById('cust-save-'+m).checked){customFoods.push({n:name,unit:"serving",per:1,cal,p,c,f:fat,kw:name.toLowerCase()});await safeSet('diet:customfoods',JSON.stringify(customFoods));}
+    const okC=await addEntry(m,{name,qtyLabel:'',cal,p,c,f:fat});
+    addCtx={meal:m,stage:'search',query:''};
+    renderGauge();renderMeals();renderWeek();toast(okC?(name+' added · Saved ✓'):"Added but couldn't save — see note below");
+    return;
+  }
+});
+
+mealsEl.addEventListener('input',e=>{
+  if(addCtx&&addCtx.stage==='search'&&e.target.id==='search-'+addCtx.meal){
+    addCtx.query=e.target.value;
+    const cont=document.getElementById('results-'+addCtx.meal);
+    if(cont)cont.innerHTML=searchFoods(addCtx.query).map((f,i)=>resRow(f,i)).join('')+`<div class="res custom" data-custom="1">+ Add custom food${addCtx.query?` "${escapeHtml(addCtx.query)}"`:''}</div>`;
+    return;
+  }
+  if(addCtx&&addCtx.stage==='qty'&&e.target.id==='qtyinput-'+addCtx.meal)updatePreview();
+});
+mealsEl.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&addCtx&&addCtx.stage==='qty'&&e.target.id==='qtyinput-'+addCtx.meal){const b=document.querySelector('[data-addfood]');if(b)b.click();}
+});
+
+document.getElementById('settingsToggle').onclick=()=>document.getElementById('settings').classList.toggle('open');
+
+async function exportData(){
+  const data={};
+  if(hasCloud()){try{const r=await window.storage.list('diet:',false);for(const k of (r&&r.keys||[])){const g=await safeGet(k);if(g!=null)data[k]=g;}}catch(e){}}
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('diet:')===0&&!(k in data))data[k]=localStorage.getItem(k);}}catch(e){}
+  if(Object.keys(data).length===0){toast('No data to export yet');return;}
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');
+  a.href=url;a.download='fuel-ledger-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast('Backup downloaded ✓');
+}
+function importData(file){
+  const reader=new FileReader();
+  reader.onload=async()=>{
+    try{const obj=JSON.parse(reader.result);let n=0;
+      for(const k in obj){if(k.indexOf('diet:')===0){await safeSet(k,obj[k]);n++;}}
+      await loadSettings();await loadCustom();await refresh();
+      toast(n?('Restored '+n+' items ✓'):'Nothing to restore');
+    }catch(e){toast('Could not read that file');}
+  };
+  reader.readAsText(file);
+}
+document.getElementById('exportBtn').onclick=exportData;
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=e=>{if(e.target.files&&e.target.files[0])importData(e.target.files[0]);e.target.value='';};
+document.getElementById('setProtein').addEventListener('change',async e=>{settings.proteinTarget=parseInt(e.target.value)||0;await safeSet('diet:settings',JSON.stringify(settings));renderGauge();renderWeek();toast('Protein target updated');});
+document.getElementById('setCalories').addEventListener('change',async e=>{settings.calorieTarget=e.target.value===''?null:(parseInt(e.target.value)||0);await safeSet('diet:settings',JSON.stringify(settings));renderGauge();toast('Calorie target updated');});
+
+(async function init(){await loadSettings();await loadCustom();await refresh();})();
+</script>
+</body>
+</html>
